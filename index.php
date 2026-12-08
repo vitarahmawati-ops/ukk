@@ -32,96 +32,143 @@ $detail = isset($_GET['detail']) ? ($_SESSION['siswa'][(int)$_GET['detail']] ?? 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manajemen Nilai Siswa</title>
+<title>Aplikasi Pengolahan Nilai Ujian</title>
 
 <style>
-* { box-sizing: border-box; }
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #243b53;
+    background: white;
+    color: black;
 }
+
 header {
-    background: #243b53;
-    color: white;
     text-align: center;
     padding: 10px;
-    
+    border-bottom: 5px double black;
 }
+
 .profil {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    margin-bottom: 10px;
-}
-header img {
-    margin-bottom: 5px;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
 }
 
 header h1 {
-    margin-top: 10px;
-    margin-bottom: 15px;
-}
-
-header h2 {
-    margin-top: 0;
-    margin-bottom: 15px;
+    font-size: 16px;
+    margin: 5px 0 0;
 }
 
 header p {
-    margin-top: 0;
-    margin-bottom: 10px;
+    font-size: 12px;
+    margin: 2px;
 }
+
 main {
     width: 90%;
-    max-width: 1100px;
-    margin: 25px auto;
+    margin: 20px auto;
 }
-section {
-    background: white;
-    padding: 22px;
-    margin-bottom: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000012;
-}
-h2 { margin-top: 0; }
+
 form {
-    display: grid;
-    gap: 10px;
+    width: 240px;
+    margin: 20px auto;
 }
+
+label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
 input {
-    padding: 11px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
     width: 100%;
+    padding: 3px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
 }
-button, .tombol {
-    background: #243b53;
+
+button {
+    padding: 5px 12px;
+    background: #4CAF50;
     color: white;
-    padding: 10px 16px;
-    border: 0;
-    border-radius: 6px;
+    border: none;
     cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    width: fit-content;
 }
-button:hover, .tombol:hover { background: #3e5c7a; }
+
+button:hover {
+    background: #45a049;
+}
+
+h2 {
+    font-size: 16px;
+    margin-top: 15px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
+    margin-top: 10px;
+    font-size: 12px;
 }
+
 th, td {
-    padding: 11px;
-    border: 1px solid #dbe2ea;
+    border: 1px solid #ddd;
+    padding: 5px;
+    text-align: left;
+}
+
+th {
+    background: #f1f1f1;
+}
+
+a {
+    color: blue;
+}
+
+.lulus {
+    color: green;
+}
+
+.tidak-lulus {
+    color: red;
+}
+
+/* Card Rekap */
+.rekap {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 12px;
+    flex: 1;
+    min-width: 120px;
     text-align: center;
 }
-th { background: #e8eef5; }
+
+.card h3 {
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.card p {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}
+
 @media (max-width: 700px) {
-    main { width: 95%; overflow-x: auto; }
-    table { min-width: 650px; }
+    main {
+        width: 95%;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
 }
 </style>
 </head>
@@ -129,92 +176,169 @@ th { background: #e8eef5; }
 <body>
 
 <header>
-    <img src="pp.png" alt="Foto Profil" class="profil">
-    <h1>PENGOLAHAN NILAI SISWA</h1>
-    <h2>SMK NEGERI TENGARAN</h2>
-    <p>Jl.Darul'naim Desa Karangduren Kec.Tengaran Kab.Semarang</p>
+    <img src="pp.png" alt="Logo Sekolah" class="profil">
+    <h1>Aplikasi Pengolahan Nilai Ujian</h1>
+    <b>SMK Negeri Tengaran</b>
+    <p>Jl. Darul Islam Desa Karangduren Kec. Tengaran Kab. Semarang</p>
 </header>
 
 <main>
 
 <?php if ($detail !== null): ?>
 
-<section>
     <h2>Detail Nilai Siswa</h2>
+
     <?php
-    $nilai = [$detail['matematika'], $detail['bahasa'], $detail['ipa']];
+    $nilai = [
+        $detail['matematika'],
+        $detail['bahasa'],
+        $detail['ipa']
+    ];
+
     $total = array_sum($nilai);
     $rata = $total / 3;
     ?>
-    <h3><?= htmlspecialchars($detail['nama']) ?></h3>
+
     <table>
-        <tr><th>Mata Pelajaran</th><th>Nilai</th></tr>
-        <tr><td>Matematika</td><td><?= $nilai[0] ?></td></tr>
-        <tr><td>Bahasa Indonesia</td><td><?= $nilai[1] ?></td></tr>
-        <tr><td>IPA</td><td><?= $nilai[2] ?></td></tr>
-        <tr><th>Total Nilai</th><th><?= $total ?></th></tr>
-        <tr><th>Rata-rata</th><th><?= number_format($rata, 2) ?></th></tr>
-        <tr><th>Nilai Tertinggi</th><th><?= max($nilai) ?></th></tr>
-        <tr><th>Nilai Terendah</th><th><?= min($nilai) ?></th></tr>
-        <tr><th>Keterangan</th><th><?= $rata >= 70 ? 'Lulus' : 'Tidak Lulus' ?></th></tr>
+        <tr>
+            <th>Nama</th>
+            <th>Matematika</th>
+            <th>Bahasa</th>
+            <th>IPA</th>
+            <th>Rata-rata</th>
+            <th>Keterangan</th>
+        </tr>
+
+        <tr>
+            <td><?= htmlspecialchars($detail['nama']) ?></td>
+            <td><?= $nilai[0] ?></td>
+            <td><?= $nilai[1] ?></td>
+            <td><?= $nilai[2] ?></td>
+            <td><?= number_format($rata, 2) ?></td>
+            <td>
+                <?php if ($rata >= 70): ?>
+                    <span class="lulus">Lulus</span>
+                <?php else: ?>
+                    <span class="tidak-lulus">Tidak Lulus</span>
+                <?php endif; ?>
+            </td>
+        </tr>
     </table>
-    <a href="index.php" class="tombol">Kembali</a>
-</section>
+
+    <br>
+    <a href="index.php">Kembali</a>
 
 <?php else: ?>
 
-<section>
-    <h2>Input Nilai Siswa</h2>
     <form method="POST">
-        <label>Nama Siswa</label>
-        <input type="text" name="nama" placeholder="Masukkan nama siswa" required>
+        <label>Nama Siswa:</label>
+        <input type="text" name="nama" required>
 
-        <label>Matematika</label>
-        <input type="number" name="matematika" min="0" max="100" placeholder="Nilai Matematika" required>
+        <label>Nilai Matematika:</label>
+        <input type="number" name="matematika" min="0" max="100" required>
 
-        <label>Bahasa Indonesia</label>
-        <input type="number" name="bahasa" min="0" max="100" placeholder="Nilai Bahasa Indonesia" required>
+        <label>Nilai Bahasa:</label>
+        <input type="number" name="bahasa" min="0" max="100" required>
 
-        <label>IPA</label>
-        <input type="number" name="ipa" min="0" max="100" placeholder="Nilai IPA" required>
+        <label>Nilai IPA:</label>
+        <input type="number" name="ipa" min="0" max="100" required>
 
-        <button type="submit">Simpan Data</button>
+        <button type="submit">Tambah Data</button>
     </form>
-</section>
 
-<section>
+    <?php
+    $semuaNilai = [];
+
+    foreach ($_SESSION['siswa'] as $s) {
+        $semuaNilai[] = $s['matematika'];
+        $semuaNilai[] = $s['bahasa'];
+        $semuaNilai[] = $s['ipa'];
+    }
+
+    $jumlahSiswa = count($_SESSION['siswa']);
+    $tertinggi = !empty($semuaNilai) ? max($semuaNilai) : 0;
+    $terendah = !empty($semuaNilai) ? min($semuaNilai) : 0;
+    ?>
+
+    <div class="rekap">
+
+        <div class="card">
+            <h3>Nilai Tertinggi</h3>
+            <p><?= $tertinggi ?></p>
+        </div>
+
+        <div class="card">
+            <h3>Nilai Terendah</h3>
+            <p><?= $terendah ?></p>
+        </div>
+
+        <div class="card">
+            <h3>Jumlah Data Siswa</h3>
+            <p><?= $jumlahSiswa ?></p>
+        </div>
+
+    </div>
+
     <h2>Daftar Nilai Siswa</h2>
+
     <table>
         <tr>
-            <th>No</th><th>Nama</th><th>Matematika</th>
-            <th>Bahasa</th><th>IPA</th><th>Total</th>
-            <th>Rata-rata</th><th>Keterangan</th><th>Detail</th>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Matematika</th>
+            <th>Bahasa</th>
+            <th>IPA</th>
+            <th>Rata-rata</th>
+            <th>Keterangan</th>
+            <th>Detail</th>
         </tr>
 
         <?php if (empty($_SESSION['siswa'])): ?>
-            <tr><td colspan="9">Belum ada data siswa</td></tr>
+
+            <tr>
+                <td colspan="8">Belum ada data siswa</td>
+            </tr>
+
         <?php else: ?>
+
             <?php foreach ($_SESSION['siswa'] as $i => $s): ?>
+
                 <?php
-                $nilai = [$s['matematika'], $s['bahasa'], $s['ipa']];
+                $nilai = [
+                    $s['matematika'],
+                    $s['bahasa'],
+                    $s['ipa']
+                ];
+
                 $total = array_sum($nilai);
                 $rata = $total / 3;
                 ?>
+
                 <tr>
                     <td><?= $i + 1 ?></td>
                     <td><?= htmlspecialchars($s['nama']) ?></td>
                     <td><?= $nilai[0] ?></td>
                     <td><?= $nilai[1] ?></td>
                     <td><?= $nilai[2] ?></td>
-                    <td><?= $total ?></td>
                     <td><?= number_format($rata, 2) ?></td>
-                    <td><?= $rata >= 70 ? 'Lulus' : 'Tidak Lulus' ?></td>
-                    <td><a href="?detail=<?= $i ?>">Detail</a></td>
+
+                    <td>
+                        <?php if ($rata >= 70): ?>
+                            <span class="lulus">Lulus</span>
+                        <?php else: ?>
+                            <span class="tidak-lulus">Tidak Lulus</span>
+                        <?php endif; ?>
+                    </td>
+
+                    <td>
+                        <a href="?detail=<?= $i ?>">Detail</a>
+                    </td>
                 </tr>
+
             <?php endforeach; ?>
+
         <?php endif; ?>
     </table>
-</section>
 
 <?php endif; ?>
 
