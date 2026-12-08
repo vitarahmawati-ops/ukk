@@ -46,7 +46,32 @@ header {
     background: #243b53;
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 10px;
+    
+}
+.profil {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+header img {
+    margin-bottom: 5px;
+}
+
+header h1 {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+header h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+header p {
+    margin-top: 0;
+    margin-bottom: 10px;
 }
 main {
     width: 90%;
@@ -104,8 +129,10 @@ th { background: #e8eef5; }
 <body>
 
 <header>
-    <h1>Manajemen Nilai Siswa</h1>
-    <p>Website Pengelolaan Nilai Siswa</p>
+    <img src="pp.png" alt="Foto Profil" class="profil">
+    <h1>PENGOLAHAN NILAI SISWA</h1>
+    <h2>SMK NEGERI TENGARAN</h2>
+    <p>Jl.Darul'naim Desa Karangduren Kec.Tengaran Kab.Semarang</p>
 </header>
 
 <main>
